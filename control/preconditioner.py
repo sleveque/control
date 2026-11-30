@@ -396,7 +396,7 @@ class MultiBlockSystem:
               solver_parameters=None,
               pc_fn=None):
         """
-        Constructs the linear solver and solve the system.
+        Constructs the linear solver and solves the system.
 
         :arg u_0: first component of the solution
         :arg u_1: second component of the solution
@@ -432,11 +432,11 @@ class MultiBlockSystem:
                 a trapezoidal rule in time, defines the number of sub-blocks
                 of the (1,1)-block for applying the second linear transformation
                 employed in the derivation of the preconditioner
-            :arg sub_n_blocks_11_0: for time dependent problems when applying
+            :arg sub_n_blocks_11_0: for time-dependent problems when applying
                 a trapezoidal rule in time, defines the number of sub-blocks
                 of the (2,2)-block for applying the first linear transformation
                 employed in the derivation of the preconditioner
-            :arg sub_n_blocks_11_1: for time dependent problems when applying
+            :arg sub_n_blocks_11_1: for time-dependent problems when applying
                 a trapezoidal rule in time, defines the number of sub-blocks
                 of the (2,2)-block for applying the second linear
                 transformation employed in the derivation of the preconditioner

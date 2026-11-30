@@ -1533,7 +1533,7 @@ class Instationary:
         :arg auxiliary_sp: dictionary, containing auxiliary solver parameters
             for the inner blocks
         :arg full_space_v: a :class: `MixedFunctionSpace`, representing the
-            full space to which the solution belongs to
+            full space to which the solution belongs
         :arg bcs_v: a :class: `DirichletBC`, representing the homogenization
             of the bcs on the state variable
         :arg bcs_zeta: a :class: `DirichletBC`, representing the homogenization
@@ -1940,7 +1940,7 @@ class Instationary:
         Constructs the non-linear residual.
 
         :arg full_space_v: a :class: `MixedFunctionSpace`, representing the
-            full space to which the solution belongs to
+            full space to which the solution belongs
         :arg v_old: a :class: `Function` containing the approximation of the
             state variable
         :arg zeta_old: a :class: `Function` containing the approximation of
