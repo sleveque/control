@@ -191,7 +191,7 @@ For simplicity, we first consider the following heat control problem:
 	\end{displaymath}
 	where, for example, $\Omega = (-1, 1)^2$, $\beta = 10^{-4}$,
 	and $t_f = 2$. The code for the definition  and the solution of the previous problem
-	is reported in Figure \ref{heat_control_code}.\\
+	is reported in Fig. \ref{heat_control_code}.\\
 The problem is defined in a compact way by providing the weak form representing
 	the forward differential operator in space, the boundary conditions on
 	the state variable, the desired state, and the force function acting on
@@ -203,7 +203,7 @@ The problem is defined in a compact way by providing the weak form representing
 	the state $v$. For instationary problems one has to additionally include the
 	time $t$. Finally the problem is defined by instantiating an
 	\texttt{Instationary} object.\\
-Note that the heat control problem defined in Figure \ref{heat_control_code}
+Note that the heat control problem defined in Fig. \ref{heat_control_code}
 	is solved in the time interval $(0,2)$ employing the trapezoidal rule
 	discretization over $n_t-1=9$ intervals in time, with a homogeneous initial
 	condition for the state and regularization parameter $\beta=10^{-4}$.
@@ -227,7 +227,7 @@ The linear solvers consist of a Krylov subspace method preconditioned by suitabl
 	\texttt{P} and passing the solver parameters through the extra argument
 	\texttt{solver\_parameters}. The non-linear solver is based on a Picard
 	iteration, but it can be set to a Gauss--Newton method by passing the
-	argument \texttt{Gauss\_Newton = True} to the definition of the object.
+	argument \texttt{Gauss\_Newton=True} to the definition of the object.
 	We mention that the software provides the zero vector as the
 	initial guess to the preconditioned Krylov method of choice.
 
@@ -1649,7 +1649,7 @@ heat_control = Instationary(
 \end{lstlisting}
 \end{figure}
 
-We now construct the preconditioner. This has to take as input the \texttt{control} object, the $(1,2)$- and the $(2,1)$-blocks, the full space-time space for the solutions $v$ and $\zeta$, and the corresponding boundary conditions. The $(1,1)$- and the $(2,2)$-blocks can be constructed from the form \texttt{self.{\_}M{\_}v}, while the time step can be recovered easily. As we mentioned, since this example is just included for the purpose of explaining how to build a preconditioner, we will be employing the identity matrix as the preconditioner, meaning that in practice no preconditioner is applied. This is not recommended, as the preconditioned Krylov method will probably not converge to the given tolerance.
+We now construct the preconditioner. This has to take as input the \texttt{control} object, the $(1,2)$- and the $(2,1)$-blocks, the full space--time space for the solutions $v$ and $\zeta$, and the corresponding boundary conditions. The $(1,1)$- and the $(2,2)$-blocks can be constructed from the form \texttt{self.{\_}M{\_}v}, while the time step can be recovered easily. As we mentioned, since this example is just included for the purpose of explaining how to build a preconditioner, we will be employing the identity matrix as the preconditioner, meaning that in practice no preconditioner is applied. This is not recommended, as the preconditioned Krylov method will probably not converge to the given tolerance.
 \begin{figure}[!h]
 \begin{lstlisting}[language=Python]
 def P(self, block_01, block_10,
@@ -1856,7 +1856,7 @@ The code is based on the work "Algorithm \texttt{control}: AD for All-at-Once Sy
 	James R. Maddison, and John W. Pearson. The code in Fig. \ref{heat_control_code} can
 	be found in
 	\begin{itemize}
-		\item `paper{\_}examples/heat{\_}control.py` (Figure 1 of the user manual)
+		\item `paper{\_}examples/heat{\_}control.py`
 	\end{itemize}
 	while the tests in Section 4.1 and Section 4.2 of the paper can be obtained by running
 	\begin{itemize}
@@ -1898,9 +1898,9 @@ Given the domain $\Omega \subset \mathbb{R}^d$, for $d=2,3$, and $\beta > 0$, we
 	\end{displaymath}
 	and we set $\Omega = (-1, 1)^d$. The code for the solution of the above
 	Poisson control problem for $d=2$ and $\beta=10^{-4}$ is given
-	in Figure \ref{Poisson_control_code_2D}, while we report the code for the
+	in Fig. \ref{Poisson_control_code_2D}, while we report the code for the
 	solution of the 3D case with the same value of $\beta$ in
-	Figure \ref{Poisson_control_code_3D}.
+	Fig. \ref{Poisson_control_code_3D}.
 	\begin{figure}[!h]
 	\begin{lstlisting}[language=Python]
 from firedrake import *
@@ -2159,19 +2159,19 @@ non-linear setting.
 
 Input:
 \begin{itemize}
-\item \texttt{space\_v}: a :class: `FunctionSpace' to which the solution belongs
-\item \texttt{forward\_form}: a function returning a :class: `ufl.Form' representing
+\item \texttt{space\_v}: a :class: \texttt{`FunctionSpace'} to which the solution belongs
+\item \texttt{forward\_form}: a function returning a :class: \texttt{`ufl.Form'} representing
         the differential operator in space
-\item \texttt{desired\_state}: a function returning a :class: `ufl.Form' representing
+\item \texttt{desired\_state}: a function returning a :class: \texttt{`ufl.Form'} representing
         the desired state, defaults to zero
-\item \texttt{force\_function}: a function returning a :class: `ufl.Form' representing
+\item \texttt{force\_function}: a function returning a :class: \texttt{`ufl.Form'} representing
         the force function acting on the system, defaults to zero
 \item \texttt{beta}: float, the regularization parameter
-\item \texttt{space\_p}: a :class: `FunctionSpace' representing the pressure space
+\item \texttt{space\_p}: a :class: \texttt{`FunctionSpace'} representing the pressure space
         (only for incompressible problems)
 \item \texttt{Gauss\_Newton}: Boolean, if \texttt{True}, a Gauss--Newton linearization is
         employed, otherwise a Picard linearization is applied
-\item \texttt{bcs\_v}: a :class: `DirichletBC` or \texttt{None}, representing the boundary
+\item \texttt{bcs\_v}: a :class: \texttt{`DirichletBC'} or \texttt{None}, representing the boundary
         conditions on the state
 \end{itemize}
 
@@ -2184,7 +2184,7 @@ Change the current \texttt{space\_p}.
 
 Input:
 \begin{itemize}
-\item \texttt{space{\_}p}: a :class: `FunctionSpace' representing the new
+\item \texttt{space{\_}p}: a :class: \texttt{`FunctionSpace'} representing the new
             pressure space
 \end{itemize}
 
@@ -2196,7 +2196,7 @@ Change the current value of the state solution.
 
 Input:
 \begin{itemize}
-\item \texttt{v{\_}new}: a :class: `Function' containing the new approximation
+\item \texttt{v{\_}new}: a :class: \texttt{`Function'} containing the new approximation
             of the state solution
 \end{itemize}
 
@@ -2208,7 +2208,7 @@ Change the current value of the adjoint solution.
 
 Input:
 \begin{itemize}
-\item \texttt{zeta{\_}new}: a :class: `Function' containing the new approximation
+\item \texttt{zeta{\_}new}: a :class: \texttt{`Function'} containing the new approximation
             of the adjoint solution
 \end{itemize}
 
@@ -2220,7 +2220,7 @@ Change the current value of the (state) pressure solution.
 
 Input:
 \begin{itemize}
-\item \texttt{p{\_}new}: a :class: `Function' containing the new approximation
+\item \texttt{p{\_}new}: a :class: \texttt{`Function'} containing the new approximation
             of the (state) pressure solution
 \end{itemize}
 
@@ -2232,7 +2232,7 @@ Change the current value of the (adjoint) pressure solution.
 
 Input:
 \begin{itemize}
-\item \texttt{mu{\_}new}: a :class: `Function' containing the new approximation
+\item \texttt{mu{\_}new}: a :class: \texttt{`Function'} containing the new approximation
             of the adjoint pressure solution
 \end{itemize}
 
@@ -2246,17 +2246,17 @@ Print the $L^2$ norm of the difference between the numerical solution and the de
 
 \texttt{control.Stationary.construct{\_}D{\_}v(v{\_}trial, v{\_}test, v{\_}old, *, non{\_}linear{\_}res=False)}
 
-Construction of the discretized forward form..
+Construction of the discretized forward form.
 
 Input:
 \begin{itemize}
-\item \texttt{v{\_}trial}: a :class: `TrialFunction', representing the trial
-            function on the FunctionSpace self.\_space\_v
+\item \texttt{v{\_}trial}: a :class: \texttt{`TrialFunction'}, representing the trial
+            function on the \texttt{FunctionSpace} \texttt{self.\_space\_v}
 
-\item \texttt{v{\_}test}: a :class: `TestFunction', representing the test
-            function on the FunctionSpace self.\_space\_v
+\item \texttt{v{\_}test}: a :class: \texttt{`TestFunction'}, representing the test
+            function on the \texttt{FunctionSpace} \texttt{self.\_space\_v}
 
-\item \texttt{v{\_}old}: a :class: `Function', representing the approximation
+\item \texttt{v{\_}old}: a :class: \texttt{`Function'}, representing the approximation
             of the state solution
 
 \item \texttt{non{\_}linear{\_}res}: Boolean, if \texttt{True}, the form is employed in the
@@ -2265,8 +2265,8 @@ Input:
 
 Output:
 \begin{itemize}
-\item \texttt{D{\_}v}: a :class: `ufl.Form' representing the forward form or the
-            ufl.derivative of the forward form in the direction of v\_old
+\item \texttt{D{\_}v}: a :class: \texttt{`ufl.Form'} representing the forward form or the
+            \texttt{ufl.derivative} of the forward form in the direction of \texttt{v\_old}
 \end{itemize}
 
 \vspace{3ex}
@@ -2277,22 +2277,22 @@ Constructs the vector containing the force function.
 
 Input:
 \begin{itemize}
-\item \texttt{v{\_}test}: a :class: `TestFunction', representing the test
-            function on the FunctionSpace self.\_space\_v
+\item \texttt{v{\_}test}: a :class: \texttt{`TestFunction'}, representing the test
+            function on the \texttt{FunctionSpace} \texttt{self.\_space\_v}
 
-\item \texttt{D{\_}v}: a :class: `ufl.Form' representing the forward form
+\item \texttt{D{\_}v}: a :class: \texttt{`ufl.Form'} representing the forward form
 
-\item \texttt{bcs{\_}v}: a :class: `DirichletBC', representing the homogenization
-            of the bcs on the state variable
+\item \texttt{bcs{\_}v}: a :class: \texttt{`DirichletBC'}, representing the homogenization
+            of the boundary conditions on the state variable
 
-\item \texttt{v{\_}inhom}: a :class: `Function', representing the trace of the
+\item \texttt{v{\_}inhom}: a :class: \texttt{`Function'}, representing the trace of the
             state solution
 
 \end{itemize}
 
 Output:
 \begin{itemize}
-\item \texttt{f}: a :class: `Function', containing the force function
+\item \texttt{f}: a :class: \texttt{`Function'}, containing the force function
 \end{itemize}
 
 \vspace{3ex}
@@ -2303,16 +2303,16 @@ Constructs the vector containing the desired state.
 
 Input:
 \begin{itemize}
-\item \texttt{bcs{\_}v}: a :class: `DirichletBC', representing the homogenization
-            of the bcs on the state variable
+\item \texttt{bcs{\_}v}: a :class: \texttt{`DirichletBC'}, representing the homogenization
+            of the boundary conditions on the state variable
 
-\item \texttt{v\_inhom}: a :class: `Function', representing the trace of the
+\item \texttt{v\_inhom}: a :class: \texttt{`Function'}, representing the trace of the
             state solution
 \end{itemize}
 
 Output:
 \begin{itemize}
-\item \texttt{v{\_}d}: a :class: `Function', containing the desired state
+\item \texttt{v{\_}d}: a :class: \texttt{`Function'}, containing the desired state
 \end{itemize}
 
 \vspace{3ex}
@@ -2327,15 +2327,15 @@ Input:
 \item \texttt{auxiliary{\_}sp}: dictionary, containing auxiliary solver parameters
             for the inner blocks
 
-\item \texttt{bcs{\_}v}: a :class: `DirichletBC', representing the homogenization
-            of the bcs on the state variable
+\item \texttt{bcs{\_}v}: a :class: \texttt{`DirichletBC'}, representing the homogenization
+            of the boundary conditions on the state variable
 
-\item \texttt{bcs{\_}zeta}: a :class: `DirichletBC', representing the homogenization
-            of the bcs on the adjoint variable
+\item \texttt{bcs{\_}zeta}: a :class: \texttt{`DirichletBC'}, representing the homogenization
+            of the boundary conditions on the adjoint variable
 
-\item \texttt{D{\_}v}: a :class: `ufl.Form' representing the forward form
+\item \texttt{D{\_}v}: a :class: \texttt{`ufl.Form'} representing the forward form
 
-\item \texttt{D{\_}zeta}: a :class: `ufl.Form' representing the adjoint form
+\item \texttt{D{\_}zeta}: a :class: \texttt{`ufl.Form'} representing the adjoint form
 
 \end{itemize}
 
@@ -2354,35 +2354,35 @@ Constructs the non-linear residual.
 
 Input:
 \begin{itemize}
-\item \texttt{v{\_}d}: a :class: `Function' representing the desired state
+\item \texttt{v{\_}d}: a :class: \texttt{`Function'} representing the desired state
 
-\item \texttt{f}: a :class: `Function' representing the force function
+\item \texttt{f}: a :class: \texttt{`Function'} representing the force function
 
-\item \texttt{v{\_}old}: a :class: `Function' containing the approximation of the
+\item \texttt{v{\_}old}: a :class: \texttt{`Function'} containing the approximation of the
             state variable
 
-\item \texttt{zeta{\_}old}: a :class: `Function' containing the approximation of
+\item \texttt{zeta{\_}old}: a :class: \texttt{`Function'} containing the approximation of
             the adjoint variable
 
-\item \texttt{D{\_}v}: a :class: `ufl.Form' representing the forward form
+\item \texttt{D{\_}v}: a :class: \texttt{`ufl.Form'} representing the forward form
 
-\item \texttt{D{\_}zeta}: a :class: `ufl.Form' representing the adjoint form
+\item \texttt{D{\_}zeta}: a :class: \texttt{`ufl.Form'} representing the adjoint form
 
-\item \texttt{M{\_}zeta}: a :class: `ufl.Form' representing the (2,2)-block
+\item \texttt{M{\_}zeta}: a :class: \texttt{`ufl.Form'} representing the (2,2)-block
 
-\item \texttt{bcs{\_}v}: a :class: `DirichletBC', representing the homogenization
-            of the bcs on the state variable
+\item \texttt{bcs{\_}v}: a :class: \texttt{`DirichletBC'}, representing the homogenization
+            of the boundary conditions on the state variable
 
-\item \texttt{bcs{\_}zeta}: a :class: `DirichletBC', representing the homogenization
-            of the bcs on the adjoint variable
+\item \texttt{bcs{\_}zeta}: a :class: \texttt{`DirichletBC'}, representing the homogenization
+            of the boundary conditions on the adjoint variable
 \end{itemize}
 
 Output:
 \begin{itemize}
-\item \texttt{rhs{\_}0}: a :class: `Function' containing the non-linear residual
+\item \texttt{rhs{\_}0}: a :class: \texttt{`Function'} containing the non-linear residual
                 for the adjoint equation
 
-\item \texttt{rhs{\_}1}: a :class: `Function' containing the non-linear residual
+\item \texttt{rhs{\_}1}: a :class: \texttt{`Function'} containing the non-linear residual
                 for the state equation
 \end{itemize}
 
@@ -2404,12 +2404,12 @@ Input:
 \item \texttt{auxiliary{\_}sp}: a dictionary containing auxiliary parameters to
             pass to the solvers of inner blocks
 
-\item \texttt{v{\_}d}: a :class: `Function', default option is \texttt{None}; when solving
-            non-linear problems, v\_d is the non-linear residual on the adjoint
+\item \texttt{v\_d}: a :class: \texttt{`Function'}, default option is \texttt{None}; when solving
+            non-linear problems, \texttt{v\_d} is the non-linear residual on the adjoint
             equation
 
-\item \texttt{f}:  a :class: `Function', default option is \texttt{None}; when solving
-            non-linear problems, f is the non-linear residual on the state
+\item \texttt{f}: a :class: \texttt{`Function'}, default option is \texttt{None}; when solving
+            non-linear problems, \texttt{f} is the non-linear residual on the state
             equation
 
 \item \texttt{print{\_}error}: Boolean, if \texttt{True}, the $L^2$ discrepancy between the
@@ -2457,11 +2457,11 @@ Module for the solution of linear incompressible control problems.
 
 Input:
 \begin{itemize}
-\item \texttt{nullspace{\_}p}: a :class: `preconditioner.Nullspace', representing
+\item \texttt{nullspace{\_}p}: a :class: \texttt{`preconditioner.Nullspace'}, representing
             the nullspace of the corresponding forward stationary
             incompressible problem
 
-\item \texttt{space{\_}p}: a :class: `FunctionSpace' representing the pressure
+\item \texttt{space{\_}p}: a :class: \texttt{`FunctionSpace'} representing the pressure
             space, if not passed to the constructor
 
 \item \texttt{P}: a function that represents the application of the
@@ -2474,20 +2474,20 @@ Input:
 \item \texttt{auxiliary{\_}sp}: a dictionary containing auxiliary parameters to
             pass to the solvers of inner blocks
 
-\item \texttt{v{\_}d}: a :class: `Function', default option is \texttt{None}; when solving
-            non-linear problems, v\_d is the non-linear residual on the adjoint
+\item \texttt{v{\_}d}: a :class: \texttt{`Function'}, default option is \texttt{None}; when solving
+            non-linear problems, \texttt{v\_d} is the non-linear residual on the adjoint
             equation
 
-\item \texttt{f}: a :class: `Function', default option is \texttt{None}; when solving
-            non-linear problems, f is the non-linear residual on the state
+\item \texttt{f}: a :class: \texttt{`Function'}, default option is \texttt{None}; when solving
+            non-linear problems, \texttt{f} is the non-linear residual on the state
             equation
 
-\item \texttt{div{\_}v}: a :class: `Function', default option is \texttt{None}; when solving
-            non-linear problems, div\_v is the non-linear residual
+\item \texttt{div{\_}v}: a :class: \texttt{`Function'}, default option is \texttt{None}; when solving
+            non-linear problems, \texttt{div\_v} is the non-linear residual
             (incompressibility constraint on the state variable)
 
-\item \texttt{div{\_}zeta}:  a :class: `Function', default option is \texttt{None}; when
-            solving non-linear problems, div\_zeta is the non-linear residual
+\item \texttt{div{\_}zeta}: a :class: \texttt{`Function'}, default option is \texttt{None}; when
+            solving non-linear problems, \texttt{div\_zeta} is the non-linear residual
             (incompressibility constraint on the adjoint variable)
 
 \item \texttt{print{\_}error}: Boolean, if \texttt{True}, the $L^2$ discrepancy between the
@@ -2506,11 +2506,11 @@ Module for the solution of non-linear incompressible control problems.
 
 Input:
 \begin{itemize}
-\item \texttt{nullspace{\_}p}: a :class: `preconditioner.Nullspace', representing
+\item \texttt{nullspace{\_}p}: a :class: \texttt{`preconditioner.Nullspace'}, representing
             the nullspace of the corresponding forward stationary
             incompressible problem
 
-\item \texttt{space{\_}p}: a :class: `FunctionSpace' representing the pressure
+\item \texttt{space{\_}p}: a :class: \texttt{`FunctionSpace'} representing the pressure
             space, if not passed to the constructor
 
 \item \texttt{P}: a function that represents the application of the
@@ -2547,20 +2547,20 @@ Class for the solution of an instationary control problem. This class can
 
 Input:
 \begin{itemize}
-\item \texttt{space{\_}v}: a :class: `FunctionSpace' to which the solution belongs
+\item \texttt{space{\_}v}: a :class: \texttt{`FunctionSpace'} to which the solution belongs
 
-\item \texttt{forward{\_}form}: a function returning a :class: `ufl.Form' representing
+\item \texttt{forward{\_}form}: a function returning a :class: \texttt{`ufl.Form'} representing
         the differential operator in space
 
-\item \texttt{desired{\_}state}: a function returning a :class: `ufl.Form' representing
+\item \texttt{desired{\_}state}: a function returning a :class: \texttt{`ufl.Form'} representing
         the desired state, defaults to zero
 
-\item \texttt{force{\_}function}: a function returning a :class: `ufl.Form' representing
+\item \texttt{force{\_}function}: a function returning a :class: \texttt{`ufl.Form'} representing
         the force function acting on the system, defaults to zero
 
 \item \texttt{beta}: float, the regularization parameter
 
-\item \texttt{space{\_}p}: a :class: `FunctionSpace' representing the pressure space
+\item \texttt{space{\_}p}: a :class: \texttt{`FunctionSpace'} representing the pressure space
         (only for incompressible problems)
 
 \item \texttt{Gauss{\_}Newton}: Boolean, if \texttt{True}, a Gauss--Newton linearization is
@@ -2571,12 +2571,12 @@ Input:
 
 \item \texttt{n{\_}t}: integer, number of points in time
 
-\item \texttt{initial{\_}condition}: a :class: `Function' containing the initial
+\item \texttt{initial{\_}condition}: a :class: \texttt{`Function'} containing the initial
         condition
 
 \item \texttt{time{\_}interval}: tuple, representing the interval of time integration
 
-\item \texttt{bcs{\_}v}: a function returning a :class: `DirichletBC' or None,
+\item \texttt{bcs{\_}v}: a function returning a :class: \texttt{`DirichletBC'} or \texttt{None},
         representing the boundary conditions on the state
 \end{itemize}
 
@@ -2588,7 +2588,7 @@ Change the current \texttt{space\_p}.
 
 Input:
 \begin{itemize}
-\item \texttt{space{\_}p}: a :class: `FunctionSpace' representing the new
+\item \texttt{space{\_}p}: a :class: \texttt{`FunctionSpace'} representing the new
             pressure space
 \end{itemize}
 
@@ -2600,7 +2600,7 @@ Change the current value of the state solution.
 
 Input:
 \begin{itemize}
-\item \texttt{v{\_}new}: a :class: `Function' containing the new approximation
+\item \texttt{v{\_}new}: a :class: \texttt{`Function'} containing the new approximation
             of the state solution
 \end{itemize}
 
@@ -2612,7 +2612,7 @@ Change the current value of the adjoint solution.
 
 Input:
 \begin{itemize}
-\item \texttt{zeta{\_}new}: a :class: `Function' containing the new approximation
+\item \texttt{zeta{\_}new}: a :class: \texttt{`Function'} containing the new approximation
             of the adjoint solution
 \end{itemize}
 
@@ -2624,7 +2624,7 @@ Change the current value of the (state) pressure solution.
 
 Input:
 \begin{itemize}
-\item \texttt{p{\_}new}: a :class: `Function' containing the new approximation
+\item \texttt{p{\_}new}: a :class: \texttt{`Function'} containing the new approximation
             of the (state) pressure solution
 \end{itemize}
 
@@ -2636,7 +2636,7 @@ Change the current value of the (adjoint) pressure solution.
 
 Input:
 \begin{itemize}
-\item \texttt{mu{\_}new}: a :class: `Function' containing the new approximation
+\item \texttt{mu{\_}new}: a :class: \texttt{`Function'} containing the new approximation
             of the adjoint pressure solution
 \end{itemize}
 
@@ -2654,13 +2654,13 @@ Construction of the discretized forward form.
 
 Input:
 \begin{itemize}
-\item \texttt{v{\_}trial}: a :class: `TrialFunction', representing the trial
-            function on the FunctionSpace self.\_space\_v
+\item \texttt{v{\_}trial}: a :class: \texttt{`TrialFunction'}, representing the trial
+            function on the \texttt{FunctionSpace} \texttt{self.\_space\_v}
 
-\item \texttt{v{\_}test}: `TestFunction', representing the test
-            function on the FunctionSpace self.\_space\_v
+\item \texttt{v{\_}test}: \texttt{`TestFunction'}, representing the test
+            function on the \texttt{FunctionSpace} \texttt{self.\_space\_v}
 
-\item \texttt{v{\_}n{\_}help}: a :class: `Function', representing the approximation
+\item \texttt{v{\_}n{\_}help}: a :class: \texttt{`Function'}, representing the approximation
             of the state solution at time \texttt{t}
 
 \item \texttt{t}: float, time point at which we are evaluating the form
@@ -2671,8 +2671,8 @@ Input:
 
 Output:
 \begin{itemize}
-\item \texttt{D{\_}v}: a :class: `ufl.Form' representing the forward form or the
-            ufl.derivative of the forward form in the direction of v\_n\_help
+\item \texttt{D{\_}v}: a :class: \texttt{`ufl.Form'} representing the forward form or the
+            \texttt{ufl.derivative} of the forward form in the direction of \texttt{v\_n\_help}
 \end{itemize}
 
 \vspace{3ex}
@@ -2683,13 +2683,13 @@ Constructs the vector containing the force function.
 
 Input:
 \begin{itemize}
-\item \texttt{v{\_}test}: a :class: `TestFunction', representing the test
-            function on the FunctionSpace self.\_space\_v
+\item \texttt{v{\_}test}: a :class: \texttt{`TestFunction'}, representing the test
+            function on the \texttt{FunctionSpace} \texttt{self.\_space\_v}
 \end{itemize}
 
 Output:
 \begin{itemize}
-\item \texttt{f}: a :class: `Function', containing the force function
+\item \texttt{f}: a :class: \texttt{`Function'}, containing the force function
 \end{itemize}
 
 \vspace{3ex}
@@ -2700,7 +2700,7 @@ Constructs the vector containing the desired state.
 
 Output:
 \begin{itemize}
-\item \texttt{v{\_}d}: a :class: `Function', containing the desired state
+\item \texttt{v{\_}d}: a :class: \texttt{`Function'}, containing the desired state
 \end{itemize}
 
 \vspace{3ex}
@@ -2715,23 +2715,23 @@ Input:
 \item \texttt{auxiliary{\_}sp}: dictionary, containing auxiliary solver parameters
             for the inner blocks
 
-\item \texttt{full{\_}space{\_}v}: a :class: `MixedFunctionSpace', representing the
+\item \texttt{full{\_}space{\_}v}: a :class: \texttt{`MixedFunctionSpace'}, representing the
             full space to which the solution belongs
 
-\item \texttt{bcs{\_}v}: a :class: `DirichletBC', representing the homogenization
-            of the bcs on the state variable
+\item \texttt{bcs{\_}v}: a :class: \texttt{`DirichletBC'}, representing the homogenization
+            of the boundary conditions on the state variable
 
-\item \texttt{bcs{\_}zeta}: a :class: `DirichletBC', representing the homogenization
-            of the bcs on the adjoint variable
+\item \texttt{bcs{\_}zeta}: a :class: \texttt{`DirichletBC'}, representing the homogenization
+            of the boundary conditions on the adjoint variable
 
 \item \texttt{block{\_}01}: dictionary, representing the (1,2)-block of the
-            generalized saddle-point system; for each key (i,j),
-            block\_01[(i,j)] is a :class: `ufl.Form' representing the time
+            generalized saddle-point system; for each key \texttt{(i,j)},
+            \texttt{block\_01[(i,j)]} is a :class: \texttt{`ufl.Form'} representing the time
             discretization of the adjoint form
 
 \item \texttt{block{\_}10}: dictionary, representing the (2,1)-block of the
-            generalized saddle-point system; for each key (i,j),
-            block\_10[(i,j)] is a :class: `ufl.Form' representing the time
+            generalized saddle-point system; for each key \texttt{(i,j)},
+            \texttt{block\_10[(i,j)]} is a :class: \texttt{`ufl.Form'} representing the time
             discretization of the forward form
 
 \item \texttt{epsilon}: float, parameters employed in the construction of the
@@ -2753,38 +2753,38 @@ Constructs the non-linear residual.
 
 Input:
 \begin{itemize}
-\item \texttt{full{\_}space{\_}v}: a :class: `MixedFunctionSpace', representing the
+\item \texttt{full{\_}space{\_}v}: a :class: \texttt{`MixedFunctionSpace'}, representing the
             full space to which the solution belongs
 
-\item \texttt{v{\_}old}: a :class: `Function' containing the approximation of the
+\item \texttt{v{\_}old}: a :class: \texttt{`Function'} containing the approximation of the
             state variable
 
-\item \texttt{zeta{\_}old}: a :class: `Function' containing the approximation of
+\item \texttt{zeta{\_}old}: a :class: \texttt{`Function'} containing the approximation of
             the adjoint variable
 
-\item \texttt{v{\_}0}: a :class: `Function' containing the initial condition on
+\item \texttt{v{\_}0}: a :class: \texttt{`Function'} containing the initial condition on
             the state variable
 
-\item \texttt{v{\_}d}: a :class: `Function' representing the desired state
+\item \texttt{v{\_}d}: a :class: \texttt{`Function'} representing the desired state
 
-\item \texttt{f}: a :class: `Function' representing the force function
+\item \texttt{f}: a :class: \texttt{`Function'} representing the force function
 
-\item \texttt{M{\_}v}: a :class: `ufl.Form' representing the mass matrix
-            on self.\_space\_v
+\item \texttt{M{\_}v}: a :class: \texttt{`ufl.Form'} representing the mass matrix
+            on \texttt{self.\_space\_v}
 
-\item \texttt{bcs{\_}v}: a :class: `DirichletBC', representing the homogenization
-            of the bcs on the state variable
+\item \texttt{bcs{\_}v}: a :class: \texttt{`DirichletBC'}, representing the homogenization
+            of the boundary conditions on the state variable
 
-\item \texttt{bcs{\_}zeta}: a :class: `DirichletBC', representing the homogenization
-            of the bcs on the adjoint variable
+\item \texttt{bcs{\_}zeta}: a :class: \texttt{`DirichletBC'}, representing the homogenization
+            of the boundary conditions on the adjoint variable
 \end{itemize}
 
 Output:
 \begin{itemize}
-\item \texttt{rhs{\_}0}: a :class: `Function' containing the non-linear residual
+\item \texttt{rhs{\_}0}: a :class: \texttt{`Function'} containing the non-linear residual
                 for the adjoint equation
 
-\item \texttt{rhs{\_}1}: a :class: `Function' containing the non-linear residual
+\item \texttt{rhs{\_}1}: a :class: \texttt{`Function'} containing the non-linear residual
                 for the state equation
 \end{itemize}
 
@@ -2806,11 +2806,11 @@ Input:
 \item \texttt{auxiliary{\_}sp}: a dictionary containing auxiliary parameters to
             pass to the solvers of inner blocks
 
-\item \texttt{v{\_}d}: a :class: `Function', default option is \texttt{None}; when solving
-            non-linear problems, v\_d is the non-linear residual on the adjoint
+\item \texttt{v{\_}d}: a :class: \texttt{`Function'}, default option is \texttt{None}; when solving
+            non-linear problems, \texttt{v\_d} is the non-linear residual on the adjoint
             equation
 
-\item \texttt{f}:  a :class: `Function', default option is \texttt{None}; when solving
+\item \texttt{f}: a :class: \texttt{`Function'}, default option is \texttt{None}; when solving
             non-linear problems, \texttt{f} is the non-linear residual on the state
             equation
 
@@ -2857,11 +2857,11 @@ Module for the solution of linear incompressible control problems.
 
 Input:
 \begin{itemize}
-\item \texttt{nullspace{\_}p}: a :class: `preconditioner.Nullspace', representing
+\item \texttt{nullspace{\_}p}: a :class: \texttt{`preconditioner.Nullspace'}, representing
             the nullspace of the corresponding forward stationary
             incompressible problem
 
-\item \texttt{space{\_}p}: a :class: `FunctionSpace' representing the pressure
+\item \texttt{space{\_}p}: a :class: \texttt{`FunctionSpace'} representing the pressure
             space, if not passed to the constructor
 
 \item \texttt{P}: a function that represents the application of the
@@ -2874,20 +2874,20 @@ Input:
 \item \texttt{auxiliary{\_}sp}: a dictionary containing auxiliary parameters to
             pass to the solvers of inner blocks
 
-\item \texttt{v{\_}d}: a :class: `Function', default option is \texttt{None}; when solving
-            non-linear problems, v\_d is the non-linear residual on the adjoint
+\item \texttt{v{\_}d}: a :class: \texttt{`Function'}, default option is \texttt{None}; when solving
+            non-linear problems, \texttt{v\_d} is the non-linear residual on the adjoint
             equation
 
-\item \texttt{f}: a :class: `Function', default option is \texttt{None}; when solving
-            non-linear problems, f is the non-linear residual on the state
+\item \texttt{f}: a :class: \texttt{`Function'}, default option is \texttt{None}; when solving
+            non-linear problems, \texttt{f} is the non-linear residual on the state
             equation
 
-\item \texttt{div{\_}v}: a :class: `Function', default option is \texttt{None}; when solving
-            non-linear problems, div\_v is the non-linear residual
+\item \texttt{div{\_}v}: a :class: \texttt{`Function'}, default option is \texttt{None}; when solving
+            non-linear problems, \texttt{div\_v} is the non-linear residual
             (incompressibility constraint on the state variable)
 
-\item \texttt{div{\_}zeta}: a :class: `Function', default option is \texttt{None}; when
-            solving non-linear problems, div\_zeta is the non-linear residual
+\item \texttt{div{\_}zeta}: a :class: \texttt{`Function'}, default option is \texttt{None}; when
+            solving non-linear problems, \texttt{div\_zeta} is the non-linear residual
             (incompressibility constraint on the adjoint variable)
 
 \item \texttt{print{\_}error}: Boolean, if \texttt{True}, the $L^2$ discrepancy between the desired state and the numerical solution is printed
@@ -2905,11 +2905,11 @@ Module for the solution of non-linear incompressible control problems.
 
 Input:
 \begin{itemize}
-\item \texttt{nullspace{\_}p}: a :class: `preconditioner.Nullspace', representing
+\item \texttt{nullspace{\_}p}: a :class: \texttt{`preconditioner.Nullspace'}, representing
             the nullspace of the corresponding forward stationary
             incompressible problem
 
-\item \texttt{space{\_}p}: a :class: `FunctionSpace' representing the pressure
+\item \texttt{space{\_}p}: a :class: \texttt{`FunctionSpace'} representing the pressure
             space, if not passed to the constructor
 
 \item \texttt{P}: a function that represents the application of the
@@ -2954,15 +2954,15 @@ This class constructs and solves a generalized saddle-point problem arising from
 Class for the solution of a generalized saddle-point system, arising
     from the discretization of the KKT system of certain PDE-constrained
     optimization problems.\\
-    The class sets up the method `solve' for the definition and the
+    The class sets up the method \texttt{`solve'} for the definition and the
     solution of the saddle-point system.
 
 Input:
 \begin{itemize}
-\item \texttt{space{\_}0}: a :class: `FunctionSpace' to which the state solution
+\item \texttt{space{\_}0}: a :class: \texttt{`FunctionSpace'} to which the state solution
         belongs
 
-\item \texttt{space{\_}1}: a :class: `FunctionSpace' to which the adjoint solution
+\item \texttt{space{\_}1}: a :class: \texttt{`FunctionSpace'} to which the adjoint solution
         belongs
 
 \item \texttt{block{\_}00}: dictionary representing the (1,1)-block of the
@@ -2991,10 +2991,10 @@ Input:
         the (2,2)-block for applying the linear transformation employed in
         the derivation of the preconditioner
 
-\item \texttt{nullspace{\_}0}: a tuple of :class: `Nullspace' representing the
+\item \texttt{nullspace{\_}0}: a tuple of :class: \texttt{`Nullspace'} representing the
         nullspace of the first component of the solution
 
-\item \texttt{nullspace{\_}1}: a tuple of :class: `Nullspace' representing the
+\item \texttt{nullspace{\_}1}: a tuple of :class: \texttt{`Nullspace'} representing the
         nullspace of the second component of the solution
 
 \item \texttt{form{\_}compiler{\_}parameters}: dictionary to be passed to the form
@@ -3035,7 +3035,7 @@ Output:
 \texttt{preconditioner.MultiBlockSystem.MultiBlockSystemMatrix(n{\_}blocks{\_}00, n{\_}blocks{\_}11, sub{\_}n{\_}blocks{\_}00{\_}0, sub{\_}n{\_}blocks{\_}00{\_}1, sub{\_}n{\_}blocks{\_}11{\_}0, sub{\_}n{\_}blocks{\_}11{\_}1, space{\_}0, space{\_}1, spaces, matrices{\_}00, matrices{\_}01, matrices{\_}10, matrices{\_}11, nullspaces, CN)}
 
 Class that defines the generalized saddle-point system.\\
-The class sets up the method `mult' that defines the multiplication of the matrix representing the operator for a given vector.
+The class sets up the method \texttt{`mult'} that defines the multiplication of the matrix representing the operator for a given vector.
 
 Input:
 \begin{itemize}
@@ -3063,13 +3063,13 @@ Input:
                 of the (2,2)-block for applying the second linear
                 transformation employed in the derivation of the preconditioner
 
-\item \texttt{space{\_}0}: a :class: `FunctionSpace' to which each sub-component
+\item \texttt{space{\_}0}: a :class: \texttt{`FunctionSpace'} to which each sub-component
                 of the first component of the solution belongs
 
-\item \texttt{space{\_}1}: a :class: `FunctionSpace' to which each sub-component
+\item \texttt{space{\_}1}: a :class: \texttt{`FunctionSpace'} to which each sub-component
                 of the second component of the solution belongs
 
-\item \texttt{spaces}: a :class: `MixedFunctionSpace' to which the full
+\item \texttt{spaces}: a :class: \texttt{`MixedFunctionSpace'} to which the full
                 solution belongs
 
 \item \texttt{matrices{\_}00}: dictionary representing the (1,1)-block of the
@@ -3084,7 +3084,7 @@ Input:
 \item \texttt{matrices{\_}11}: dictionary representing the (2,2)-block of the
                 generalized saddle-point system
 
-\item \texttt{nullspaces}: tuple of :class: `Nullspace' representing the
+\item \texttt{nullspaces}: tuple of :class: \texttt{`Nullspace'} representing the
                 nullspace of the full solution
 
 \item \texttt{CN}: Boolean, for instationary problems, set \texttt{True} if employing a trapezoidal rule discretization in time
@@ -3094,13 +3094,13 @@ Input:
 
 \texttt{preconditioner.MultiBlockSystem.mult(A, x, y)}
 
-Defines the matrix-vector multiplication y = A * x
+Defines the matrix-vector multiplication $y = A * x$
 
 Input:
 \begin{itemize}
 \item \texttt{A}: matrix representing the system
 
-\item \texttt{x}: vector to apply A to
+\item \texttt{x}: vector to apply $A$ to
 
 \item \texttt{y}: vector containing the result
 \end{itemize}
@@ -3110,7 +3110,7 @@ Input:
 \texttt{preconditioner.MultiBlockSystem.Preconditioner(n{\_}blocks{\_}00, n{\_}blocks{\_}11, space{\_}0, space{\_}1, spaces, pc{\_}fn, nullspaces)}
 
 Class that defines the preconditioner.\\
-The class sets up the method `apply' that defines the application of the inverse of the preconditioner to a vector
+The class sets up the method \texttt{`apply'} that defines the application of the inverse of the preconditioner to a vector
 
 Input:
 \begin{itemize}
@@ -3118,18 +3118,18 @@ Input:
 
 \item \texttt{n{\_}blocks{\_}11}: number of sub-blocks of the (2,2)-block
 
-\item \texttt{space{\_}0}: a :class: `FunctionSpace' to which each sub-component
+\item \texttt{space{\_}0}: a :class: \texttt{`FunctionSpace'} to which each sub-component
                 of the first component of the solution belongs
 
-\item \texttt{space{\_}1}: a :class: `FunctionSpace' to which each sub-component
+\item \texttt{space{\_}1}: a :class: \texttt{`FunctionSpace'} to which each sub-component
                 of the second component of the solution belongs
 
-\item \texttt{spaces}: a :class: `MixedFunctionSpace' to which the full
+\item \texttt{spaces}: a :class: \texttt{`MixedFunctionSpace'} to which the full
                 solution belongs
 
 \item \texttt{pc{\_}fn}: function defining the preconditioner
 
-\item \texttt{nullspaces}: tuple of :class: `Nullspace' representing the
+\item \texttt{nullspaces}: tuple of :class: \texttt{`Nullspace'} representing the
                 nullspace of the full solution
 \end{itemize}
 
