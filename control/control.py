@@ -293,7 +293,7 @@ class Stationary:
             function on the FunctionSpace self._space_v
         :arg D_v: a :class: `ufl.Form` representing the forward form
         :arg bcs_v: a :class: `DirichletBC`, representing the homogenization
-            of the bcs on the state variable
+            of the boundary conditions on the state variable
         :arg v_inhom: a :class: `Function`, representing the trace of the
             state solution
 
@@ -313,7 +313,7 @@ class Stationary:
         Constructs the vector containing the desired state.
 
         :arg bcs_v: a :class: `DirichletBC`, representing the homogenization
-            of the bcs on the state variable
+            of the boundary conditions on the state variable
         :arg v_inhom: a :class: `Function`, representing the trace of the
             state solution
 
@@ -336,9 +336,9 @@ class Stationary:
         :arg auxiliary_sp: dictionary, containing auxiliary solver parameters
             for the inner blocks
         :arg bcs_v: a :class: `DirichletBC`, representing the homogenization
-            of the bcs on the state variable
+            of the boundary conditions on the state variable
         :arg bcs_zeta: a :class: `DirichletBC`, representing the homogenization
-            of the bcs on the adjoint variable
+            of the boundary conditions on the adjoint variable
         :arg D_v: a :class: `ufl.Form` representing the forward form
         :arg D_zeta: a :class: `ufl.Form` representing the adjoint form
 
@@ -426,9 +426,9 @@ class Stationary:
         :arg D_zeta: a :class: `ufl.Form` representing the adjoint form
         :arg M_zeta: a :class: `ufl.Form` representing the (2,2)-block
         :arg bcs_v: a :class: `DirichletBC`, representing the homogenization
-            of the bcs on the state variable
+            of the boundary conditions on the state variable
         :arg bcs_zeta: a :class: `DirichletBC`, representing the homogenization
-            of the bcs on the adjoint variable
+            of the boundary conditions on the adjoint variable
 
         Returns:
             - rhs_0: a :class: `Function` containing the non-linear residual
@@ -465,7 +465,7 @@ class Stationary:
         :arg v_d: a :class: `Function`, default option is None; when solving
             non-linear problems, v_d is the non-linear residual on the adjoint
             equation
-        :arg f:  a :class: `Function`, default option is None; when solving
+        :arg f: a :class: `Function`, default option is None; when solving
             non-linear problems, f is the non-linear residual on the state
             equation
         :arg print_error: Boolean, if True, the L^2 discrepancy between the
@@ -742,7 +742,7 @@ class Stationary:
         :arg div_v: a :class: `Function`, default option is None; when solving
             non-linear problems, div_v is the non-linear residual
             (incompressibility constraint on the state variable)
-        :arg div_zeta:  a :class: `Function`, default option is None; when
+        :arg div_zeta: a :class: `Function`, default option is None; when
             solving non-linear problems, div_zeta is the non-linear residual
             (incompressibility constraint on the adjoint variable)
         :arg print_error: Boolean, if True, the L^2 discrepancy between the
@@ -1535,9 +1535,9 @@ class Instationary:
         :arg full_space_v: a :class: `MixedFunctionSpace`, representing the
             full space to which the solution belongs
         :arg bcs_v: a :class: `DirichletBC`, representing the homogenization
-            of the bcs on the state variable
+            of the boundary conditions on the state variable
         :arg bcs_zeta: a :class: `DirichletBC`, representing the homogenization
-            of the bcs on the adjoint variable
+            of the boundary conditions on the adjoint variable
         :arg block_01: dictionary, representing the (1,2)-block of the
             generalized saddle-point system; for each key (i,j),
             block_01[(i,j)] is a :class: `ufl.Form` representing the time
@@ -1952,9 +1952,9 @@ class Instationary:
         :arg M_v: a :class: `ufl.Form` representing the mass matrix
             on self._space_v
         :arg bcs_v: a :class: `DirichletBC`, representing the homogenization
-            of the bcs on the state variable
+            of the boundary conditions on the state variable
         :arg bcs_zeta: a :class: `DirichletBC`, representing the homogenization
-            of the bcs on the adjoint variable
+            of the boundary conditions on the adjoint variable
 
         Returns:
             - rhs_0: a :class: `Function` containing the non-linear residual
@@ -2199,7 +2199,7 @@ class Instationary:
         :arg v_d: a :class: `Function`, default option is None; when solving
             non-linear problems, v_d is the non-linear residual on the adjoint
             equation
-        :arg f:  a :class: `Function`, default option is None; when solving
+        :arg f: a :class: `Function`, default option is None; when solving
             non-linear problems, f is the non-linear residual on the state
             equation
         :arg print_error: Boolean, if True, the L^2 discrepancy between the
